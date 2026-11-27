@@ -29,16 +29,17 @@ work gathers on `dev`. To build what is in the store, start from the latest tag;
 ## What it does
 
 **Overview**: battery ring with range, what the cable is doing right now, TeslaMate's own status
-glyphs for preconditioning, the battery heater, open doors and windows, tyre pressure and more, lock
-state, location, temperatures, Sentry, degradation (opening a battery page with capacity plotted
-against mileage and how long the pack has sat at each charge level), countries visited (each opening
-into the drives and charges there), software version (opening every version installed so far, the
-median time between updates and each version's release notes on notateslaapp.com) and time since
-last contact. The car's name opens a spec sheet: model, VIN, efficiency, and with a Tessie key the
-car's own configuration. From here you reach a map of every place the car has been over any period
-you choose, on a plain map or satellite imagery, and a range map showing how far the current charge
-takes you and which Superchargers lie within reach, using a detour factor derived from your own
-trips rather than a guess.
+glyphs for Sentry, preconditioning, the battery heater, open doors and windows and more, lock state,
+location, temperatures, tyre pressure (opening a page with each tyre's pressure over the months and
+a note when one of them has fallen behind the other three), degradation (opening a battery page with
+capacity plotted against mileage and how long the pack has sat at each charge level), countries
+visited (each opening into the drives and charges there), software version (opening every version
+installed so far, the median time between updates and each version's release notes on
+notateslaapp.com) and time since last contact. The car's name opens a spec sheet: model, VIN,
+efficiency, and with a Tessie key the car's own configuration. From here you reach a map of every
+place the car has been over any period you choose, on a plain map or satellite imagery, and a range
+map showing how far the current charge takes you and which Superchargers lie within reach, using a
+detour factor derived from your own trips rather than a guess.
 
 **Timeline**: drives, charges and the parking in between, as one flow per day, going back as far as
 you choose: the last week, the last month, this year or everything. Each day's heading says how far
@@ -69,7 +70,12 @@ the same one a year earlier. Charging statistics with what charging costs in all
 weekday-by-hour heat map. Destinations: where the car goes most often and where it covers the most
 distance, each opening into the drives behind it, weekdays against weekends, and a heat map of when
 you drive. Temperature and consumption: consumption grouped by outside temperature, with the coldest
-fifth of the driving set against the warmest.
+fifth of the driving set against the warmest. Speed and consumption: the same grouped by the average
+speed of each drive, in bands of 10 km/h or mph. Personal records: fourteen records across driving
+and charging, from the longest drive and the fastest charge to the coldest and the hottest drive,
+for all time or any one year, each opening the drive, charge or day behind it. The speed bands and
+the records list follow two panels in [jheredianet's
+dashboards](https://github.com/jheredianet/Teslamate-CustomGrafanaDashboards) for TeslaMate.
 
 Costs are shown in the region's currency, or one you pick in Settings. Units work the same way,
 with distance and temperature chosen apart, so miles can go with °C. With more than one car in
@@ -92,8 +98,8 @@ at a time, so most of what is happening is in the branches rather than in the re
 - A running TeslaMate instance
 - [teslamateapi](https://github.com/tobiasehlert/teslamateapi) reachable from your phone; this is
   the app's main data source
-- Optionally Grafana, used for the visited-places map, battery health and a few queries the API
-  does not expose
+- Optionally Grafana, used for the visited-places map, battery health, the tyre pressure page and
+  a few queries the API does not expose
 - Optionally TeslaMate's own web address, so a charge's cost links to the page in TeslaMate where
   you edit it
 - Optionally a [Tessie](https://tessie.com) API key, to fill in charging costs that TeslaMate never
@@ -140,7 +146,8 @@ keeps the API read-only, which is all EVLog needs: it never writes to your insta
 ## Opening Grafana to the app
 
 EVLog reads Grafana as an anonymous viewer, and TeslaMate ships its Grafana with anonymous access
-turned off. Until it is on, the visited-places map, battery health and countries stay greyed out.
+turned off. Until it is on, the visited-places map, battery health and countries stay greyed out
+and the tyre pressure page shows an error instead of its chart.
 Add a `grafana` entry under the same `services:` key in the override file:
 
 ```yaml
