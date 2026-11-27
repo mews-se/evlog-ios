@@ -103,6 +103,9 @@ struct StatsView: View {
                                 NavigationLink(value: StatsRoute.temperature) {
                                     Label("Temperature and consumption", systemImage: "thermometer.medium")
                                 }
+                                NavigationLink(value: StatsRoute.speed) {
+                                    Label("Speed and consumption", systemImage: "gauge.with.dots.needle.67percent")
+                                }
                             }
                         }
                         Section {
@@ -158,6 +161,8 @@ struct StatsView: View {
                                       stillPlugged: stillPlugged)
                 case .temperature:
                     TempConsumptionView(drives: drives)
+                case .speed:
+                    SpeedConsumptionView(drives: drives)
                 case .destinations:
                     DestinationsView(drives: drives, heaterDrives: heaterDrives)
                 case let .destination(name):

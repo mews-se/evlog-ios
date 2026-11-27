@@ -106,6 +106,7 @@ enum StatsRoute: Hashable {
     case day(Date)
     case charging
     case temperature
+    case speed
     case destinations
     case destination(String)
     case place(String)

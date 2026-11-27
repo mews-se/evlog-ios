@@ -2420,6 +2420,56 @@
           }
         }
       }
+    },
+    "Speed and consumption" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed and consumption"
+          }
+        }
+      }
+    },
+    "No speed data" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No speed data"
+          }
+        }
+      }
+    },
+    "Net consumption for every drive of at least a kilometre, grouped by average speed: the distance over the whole drive, stops included. Groups with fewer than three drives are hidden. The dashed line marks the average." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net consumption for every drive of at least a kilometre, grouped by average speed: the distance over the whole drive, stops included. Groups with fewer than three drives are hidden. The dashed line marks the average."
+          }
+        }
+      }
+    },
+    "Net consumption for every drive of at least 0.6 miles, grouped by average speed: the distance over the whole drive, stops included. Groups with fewer than three drives are hidden. The dashed line marks the average." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net consumption for every drive of at least 0.6 miles, grouped by average speed: the distance over the whole drive, stops included. Groups with fewer than three drives are hidden. The dashed line marks the average."
+          }
+        }
+      }
+    },
+    "How much of the driving happened at each speed." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much of the driving happened at each speed."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
