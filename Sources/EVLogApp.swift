@@ -95,6 +95,7 @@ enum OverviewRoute: Hashable {
     case visited(lat: Double?, lon: Double?)
     case software(version: String?)
     case batteryHealth
+    case tyres
     case countries
     case country(CountryStat)
     case range(lat: Double?, lon: Double?, km: Double?)

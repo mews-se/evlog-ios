@@ -122,6 +122,38 @@ extension GrafanaClient {
         return peaks
     }
 
+    // a tyre's median per day: the readings move in steps of 0.1 bar and a single
+    // one says little, a day's worth says where the tyre sits
+    func tyreDays(carID: Int) async throws -> [TyreDay] {
+        if demo { return Demo.tyreDays }
+        let sql = """
+        select extract(epoch from date_trunc('day', date))::bigint::text,
+          percentile_cont(0.5) within group (order by tpms_pressure_fl)::text,
+          percentile_cont(0.5) within group (order by tpms_pressure_fr)::text,
+          percentile_cont(0.5) within group (order by tpms_pressure_rl)::text,
+          percentile_cont(0.5) within group (order by tpms_pressure_rr)::text
+        from positions
+        where car_id = \(carID) and tpms_pressure_fl is not null and tpms_pressure_fr is not null
+          and tpms_pressure_rl is not null and tpms_pressure_rr is not null
+        group by 1 order by 1
+        """
+        let columns = try await textColumns(sql)
+        guard columns.count == 5 else { return [] }
+        // the days are UTC days. each goes on the same date in the phone's own zone,
+        // or west of UTC the latest one would read as the day before
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = .gmt
+        let local = Calendar(identifier: .gregorian)
+        return columns[0].indices.compactMap { i in
+            let values = columns.map { $0[i].flatMap(Double.init) }
+            guard let epoch = values[0], let fl = values[1], let fr = values[2],
+                  let rl = values[3], let rr = values[4] else { return nil }
+            let date = utc.dateComponents([.year, .month, .day], from: Date(timeIntervalSince1970: epoch))
+            guard let day = local.date(from: date) else { return nil }
+            return TyreDay(day: day, bar: [fl, fr, rl, rr])
+        }
+    }
+
     // the car's own energy counter only goes back to zero when the cable comes out, so a
     // process whose first sample already counts energy began with the cable still in from
     // the one before. a fresh plug-in reads 0 to 0.4 by its first sample

@@ -2680,6 +2680,126 @@
           }
         }
       }
+    },
+    "Tyre pressure" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyre pressure"
+          }
+        }
+      }
+    },
+    "Front left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Front left"
+          }
+        }
+      }
+    },
+    "Front right" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Front right"
+          }
+        }
+      }
+    },
+    "Rear left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rear left"
+          }
+        }
+      }
+    },
+    "Rear right" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rear right"
+          }
+        }
+      }
+    },
+    "No tyre pressures yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tyre pressures yet"
+          }
+        }
+      }
+    },
+    "The median of each tyre on %@, the last day with readings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The median of each tyre on %@, the last day with readings."
+          }
+        }
+      }
+    },
+    "%@ has been %@ below the other three on %lld of the last 7 days with readings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ has been %@ below the other three on %lld of the last 7 days with readings."
+          }
+        }
+      }
+    },
+    "None of the four has fallen behind the other three over the last 7 days with readings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of the four has fallen behind the other three over the last 7 days with readings."
+          }
+        }
+      }
+    },
+    "3 months" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 months"
+          }
+        }
+      }
+    },
+    "Each line is a tyre's daily median pressure, averaged over seven days with readings. Pressure follows the outside temperature, so the four rise and fall together and their lines lie close. The note above warns when one tyre's daily median sits 0.2 bar below the other three on three of the last seven such days." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each line is a tyre's daily median pressure, averaged over seven days with readings. Pressure follows the outside temperature, so the four rise and fall together and their lines lie close. The note above warns when one tyre's daily median sits 0.2 bar below the other three on three of the last seven such days."
+          }
+        }
+      }
+    },
+    "Each line is a tyre's daily median pressure, averaged over seven days with readings. Pressure follows the outside temperature, so the four rise and fall together and their lines lie close. The note above warns when one tyre's daily median sits 3 psi below the other three on three of the last seven such days." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each line is a tyre's daily median pressure, averaged over seven days with readings. Pressure follows the outside temperature, so the four rise and fall together and their lines lie close. The note above warns when one tyre's daily median sits 3 psi below the other three on three of the last seven such days."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

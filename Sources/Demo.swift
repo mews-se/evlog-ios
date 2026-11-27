@@ -76,6 +76,20 @@ enum Demo {
     // the highest charger_power in each demo charge's own samples
     static let chargePeakPower: [Int: Double] = [1: 11, 2: 153, 3: 11, 4: 11, 5: 11, 6: 11]
 
+    // a year and a half of daily medians that follow the seasons together, the way
+    // healthy tyres do, with the front right a step lower for three weeks last summer
+    static var tyreDays: [TyreDay] {
+        let calendar = Calendar(identifier: .gregorian)
+        let today = calendar.startOfDay(for: .now)
+        return (0..<540).reversed().compactMap { back in
+            guard let day = calendar.date(byAdding: .day, value: -back, to: today) else { return nil }
+            let dayOfYear = Double(calendar.ordinality(of: .day, in: .year, for: day) ?? 1)
+            let season = cos((dayOfYear - 200) / 365 * 2 * .pi)
+            let bar = ((2.95 + 0.15 * season) * 10).rounded() / 10
+            return TyreDay(day: day, bar: [bar, (130..<151).contains(back) ? bar - 0.1 : bar, bar, bar])
+        }
+    }
+
     static let batteryHealth = BatteryHealth(maxRange: 499, currentRange: 479,
                                              kwhPerKm: 0.156)
     // a reading per charge across the demo car's mileage, easing from new down to where the

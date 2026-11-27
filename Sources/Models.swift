@@ -9,6 +9,7 @@ struct Envelope<T: Decodable>: Decodable {
 struct ServerUnits: Decodable {
     let unitOfLength: String?
     let unitOfTemperature: String?
+    let unitOfPressure: String?
 
     func km(_ value: Double?) -> Double? {
         guard let value, unitOfLength == "mi" else { return value }
@@ -18,6 +19,11 @@ struct ServerUnits: Decodable {
     func celsius(_ value: Double?) -> Double? {
         guard let value, unitOfTemperature == "F" else { return value }
         return (value - 32) * 5 / 9
+    }
+
+    func bar(_ value: Double?) -> Double? {
+        guard let value, unitOfPressure == "psi" else { return value }
+        return value / Units.psiPerBar
     }
 }
 
@@ -81,11 +87,15 @@ struct CarStatus: Decodable {
     var climateDetails: ClimateDetails?
     var batteryDetails: BatteryStatus?
     let chargingDetails: ChargingDetails?
-    let tpmsDetails: TpmsDetails?
+    var tpmsDetails: TpmsDetails?
 
     func metric(_ units: ServerUnits?) -> CarStatus {
         guard let units else { return self }
         var status = self
+        status.tpmsDetails?.tpmsPressureFl = units.bar(tpmsDetails?.tpmsPressureFl)
+        status.tpmsDetails?.tpmsPressureFr = units.bar(tpmsDetails?.tpmsPressureFr)
+        status.tpmsDetails?.tpmsPressureRl = units.bar(tpmsDetails?.tpmsPressureRl)
+        status.tpmsDetails?.tpmsPressureRr = units.bar(tpmsDetails?.tpmsPressureRr)
         status.odometer = units.km(odometer)
         status.drivingDetails?.speed = units.km(drivingDetails?.speed)
         status.batteryDetails?.estBatteryRange = units.km(batteryDetails?.estBatteryRange)
@@ -169,6 +179,11 @@ struct ChargingDetails: Decodable {
 }
 
 struct TpmsDetails: Decodable {
+    // bar; teslamateapi sends 0 for a tyre the car has not reported
+    var tpmsPressureFl: Double?
+    var tpmsPressureFr: Double?
+    var tpmsPressureRl: Double?
+    var tpmsPressureRr: Double?
     let tpmsSoftWarningFl: Bool?
     let tpmsSoftWarningFr: Bool?
     let tpmsSoftWarningRl: Bool?
@@ -177,6 +192,12 @@ struct TpmsDetails: Decodable {
     var anyWarning: Bool {
         [tpmsSoftWarningFl, tpmsSoftWarningFr, tpmsSoftWarningRl, tpmsSoftWarningRr]
             .contains { $0 == true }
+    }
+
+    // nil unless all four have a reading
+    var pressures: [Double]? {
+        let values = [tpmsPressureFl, tpmsPressureFr, tpmsPressureRl, tpmsPressureRr].compactMap { $0 }
+        return values.count == 4 && values.allSatisfy({ $0 > 0 }) ? values : nil
     }
 }
 

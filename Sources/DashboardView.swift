@@ -61,6 +61,8 @@ struct DashboardView: View {
                     BatteryHealthView(health: batteryHealth, readings: capacity, times: levelTimes)
                 case .countries:
                     CountriesView(countries: countries)
+                case .tyres:
+                    TyrePressureView(carID: carID)
                 case let .country(country):
                     CountryTimelineView(api: api, carID: carID, country: country)
                 case let .range(lat, lon, km):
@@ -394,6 +396,16 @@ struct StatusGrid: View {
                 value: "\(Fmt.temp(status.climateDetails?.outsideTemp)) / \(Fmt.temp(status.climateDetails?.insideTemp))",
                 tint: .teal
             )
+            NavigationLink(value: OverviewRoute.tyres) {
+                StatTile(
+                    icon: "tirepressure",
+                    title: String(localized: "Tyre pressure"),
+                    value: Fmt.pressureSpan(status.tpmsDetails?.pressures),
+                    tint: status.tpmsDetails?.anyWarning == true ? .orange : .mint,
+                    chevron: true
+                )
+            }
+            .buttonStyle(.plain)
             NavigationLink(value: OverviewRoute.batteryHealth) {
                 StatTile(
                     icon: "battery.100percent.bolt",

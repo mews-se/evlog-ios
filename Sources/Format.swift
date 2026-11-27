@@ -4,10 +4,16 @@ import SwiftUI
 // teslamate serves metric; the choice only changes what the numbers say on screen
 enum Units {
     static let kmPerMile = 1.609344
+    static let psiPerBar = 14.5037738
 
-    // speed, altitude and consumption go with the distance
+    // speed, altitude, consumption and tyre pressure go with the distance:
+    // the countries that drive in miles read their tyres in psi
     static var miles: Bool {
         (UserDefaults.standard.string(forKey: Pref.distanceUnit.key) ?? Pref.distanceUnit.value) == "mi"
+    }
+
+    static func pressure(_ bar: Double) -> Double {
+        miles ? bar * psiPerBar : bar
     }
 
     static var fahrenheit: Bool {
@@ -89,6 +95,21 @@ enum Fmt {
     static func temp(_ value: Double?) -> String {
         guard let value else { return "–" }
         return Units.temperature(value).formatted(.number.precision(.fractionLength(0))) + "°"
+    }
+
+    // TPMS reports in steps of 0.1 bar, which is about 1.5 psi
+    static func pressure(_ bar: Double?) -> String {
+        guard let bar else { return "–" }
+        return Units.pressure(bar).formatted(.number.precision(.fractionLength(Units.miles ? 0 : 1)))
+            + (Units.miles ? " psi" : " bar")
+    }
+
+    // "2.9 bar" when the four agree, "2.8–2.9 bar" when they do not
+    static func pressureSpan(_ bars: [Double]?) -> String {
+        guard let bars, let low = bars.min(), let high = bars.max() else { return "–" }
+        let top = pressure(high)
+        guard pressure(low) != top else { return top }
+        return Units.pressure(low).formatted(.number.precision(.fractionLength(Units.miles ? 0 : 1))) + "–" + top
     }
 
     static func kw(_ value: Double?) -> String {
