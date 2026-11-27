@@ -11,20 +11,6 @@ struct TempConsumptionView: View {
         let km: Double
     }
 
-    struct Bucket: Identifiable {
-        let lower: Double
-        let width: Double
-        var distance = 0.0
-        var energy = 0.0
-        var count = 0
-
-        var id: Double { lower }
-        var upper: Double { lower + width }
-        // the aggregate is distance-weighted: total energy over total distance,
-        // so a short errand cannot outvote the commute
-        var whPerKm: Double { distance > 0 ? energy / distance * 1000 : 0 }
-    }
-
     struct Fifth {
         let whPerKm: Double
         let coldest: Double
@@ -41,12 +27,12 @@ struct TempConsumptionView: View {
     }
 
     // buckets live in display units so the bands land on even numbers either way
-    static func buckets(for samples: [Sample]) -> [Bucket] {
+    static func buckets(for samples: [Sample]) -> [ConsumptionBand] {
         let width: Double = Units.fahrenheit ? 5 : 2
-        var byLower: [Double: Bucket] = [:]
+        var byLower: [Double: ConsumptionBand] = [:]
         for sample in samples {
             let lower = (Units.temperature(sample.celsius) / width).rounded(.down) * width
-            var bucket = byLower[lower] ?? Bucket(lower: lower, width: width)
+            var bucket = byLower[lower] ?? ConsumptionBand(lower: lower, width: width)
             bucket.distance += sample.km
             bucket.energy += sample.whPerKm * sample.km / 1000
             bucket.count += 1
@@ -72,31 +58,6 @@ struct TempConsumptionView: View {
         return Fifth(whPerKm: energy / km * 1000, coldest: low, warmest: high)
     }
 
-    private static func average(of buckets: [Bucket]) -> Double {
-        let distance = buckets.reduce(0) { $0 + $1.distance }
-        let energy = buckets.reduce(0) { $0 + $1.energy }
-        return distance > 0 ? energy / distance * 1000 : 0
-    }
-
-    private static func period(of samples: [Sample]) -> String {
-        let dates = samples.map(\.date)
-        guard let first = dates.min(), let last = dates.max() else { return "–" }
-        let from = first.formatted(.dateTime.month(.abbreviated).year().locale(.app))
-        let to = last.formatted(.dateTime.month(.abbreviated).year().locale(.app))
-        return from == to ? from : "\(from) – \(to)"
-    }
-
-    // the marks float free of zero, so the axis follows the data instead of
-    // dragging an empty 0-150 band along under every chart
-    private static func yDomain(of values: [Double]) -> ClosedRange<Double> {
-        guard let low = values.min(), let high = values.max() else { return 0...1 }
-        var lower = (low / 50).rounded(.down) * 50
-        if low - lower < 10 { lower -= 25 }
-        var upper = (high / 50).rounded(.up) * 50
-        if upper - high < 10 { upper += 25 }
-        return max(0, lower)...upper
-    }
-
     // cold to warm across the data's own span: blue through teal and amber to red
     private static func tempColor(_ lower: Double, coldest: Double, warmest: Double) -> Color {
         guard warmest > coldest else { return .purple }
@@ -117,7 +78,7 @@ struct TempConsumptionView: View {
         // repeated it, the per-bar colour worst of all
         let samples = Self.samples(for: drives)
         let buckets = Self.buckets(for: samples)
-        let average = Self.average(of: buckets)
+        let average = ConsumptionBand.average(of: buckets)
         let cold = Self.fifth(of: samples, coldest: true)
         let warm = Self.fifth(of: samples, coldest: false)
         List {
@@ -137,7 +98,7 @@ struct TempConsumptionView: View {
                             .monospacedDigit()
                     }
                     LabeledContent(String(localized: "Period")) {
-                        Text(verbatim: Self.period(of: samples))
+                        Text(verbatim: ConsumptionBand.period(of: samples.map(\.date)))
                     }
                 } footer: {
                     Text(verbatim: Units.miles
@@ -175,7 +136,7 @@ struct TempConsumptionView: View {
         .appBackButton()
     }
 
-    private func consumptionChart(_ buckets: [Bucket], average: Double) -> some View {
+    private func consumptionChart(_ buckets: [ConsumptionBand], average: Double) -> some View {
         // buckets arrive sorted, so the colour span reads off the ends
         let coldest = buckets.first?.lower ?? 0
         let warmest = buckets.last?.lower ?? 1
@@ -200,7 +161,7 @@ struct TempConsumptionView: View {
                 }
         }
         .chartXAxis { temperatureAxis }
-        .chartYScale(domain: Self.yDomain(of: buckets.map { plotted($0.whPerKm) } + [plotted(average)]))
+        .chartYScale(domain: ConsumptionBand.yDomain(of: buckets.map { plotted($0.whPerKm) } + [plotted(average)]))
         .chartYAxis {
             AxisMarks(values: .stride(by: 25.0))
         }
@@ -209,7 +170,7 @@ struct TempConsumptionView: View {
         }
     }
 
-    private func distanceChart(_ buckets: [Bucket]) -> some View {
+    private func distanceChart(_ buckets: [ConsumptionBand]) -> some View {
         Chart(buckets) { bucket in
             RectangleMark(
                 xStart: .value("Temperature" as String, bucket.lower + bucket.width * 0.06),
