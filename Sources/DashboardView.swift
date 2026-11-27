@@ -236,11 +236,15 @@ struct BatteryCard: View {
 
     // TeslaMate's own icon row, with its conditions: off simply does not appear.
     // service mode is missing from the status feed, the map marker's job belongs
-    // to the location card, and the lock and sentry cards already say their piece
+    // to the location card, and the lock card already says its piece
     private var glyphs: [(icon: String, color: Color, label: String)] {
         var row: [(icon: String, color: Color, label: String)] = []
         let flags = status.carStatus
         let climate = status.climateDetails
+        // the dot Tesla's own UI uses for a car on watch
+        if flags?.sentryMode == true {
+            row.append(("circle.inset.filled", .red, String(localized: "Sentry on")))
+        }
         if climate?.isPreconditioning == true {
             row.append(("fan.fill", .secondary, String(localized: "Preconditioning")))
         }
@@ -389,13 +393,6 @@ struct StatusGrid: View {
                 title: String(localized: "Outside / inside"),
                 value: "\(Fmt.temp(status.climateDetails?.outsideTemp)) / \(Fmt.temp(status.climateDetails?.insideTemp))",
                 tint: .teal
-            )
-            // the dot Tesla's own UI uses: filled and red on watch, dotted at rest
-            StatTile(
-                icon: status.carStatus?.sentryMode == true ? "circle.inset.filled" : "circle.dotted",
-                title: "Sentry",
-                value: status.carStatus?.sentryMode == true ? String(localized: "On") : String(localized: "Off"),
-                tint: status.carStatus?.sentryMode == true ? .red : .secondary
             )
             NavigationLink(value: OverviewRoute.batteryHealth) {
                 StatTile(

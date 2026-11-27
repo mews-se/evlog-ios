@@ -1301,16 +1301,6 @@
         }
       }
     },
-    "On" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On"
-          }
-        }
-      }
-    },
     "On during the drive" : {
       "localizations" : {
         "en" : {
@@ -2677,6 +2667,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A charge is counted the way the timeline shows it, with top-ups on the same cable joined. The cheapest per kWh counts charges of at least 5 kWh that have a cost."
+          }
+        }
+      }
+    },
+    "Sentry on" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentry on"
           }
         }
       }
