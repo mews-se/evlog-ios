@@ -206,6 +206,9 @@ struct Drive: Decodable, Identifiable {
     let durationMin: Double?
     var speedMax: Double?
     var speedAvg: Double?
+    // kW, the strongest pull and the strongest regen (negative)
+    let powerMax: Double?
+    let powerMin: Double?
     let batteryDetails: DriveBattery?
     var outsideTempAvg: Double?
     let energyConsumedNet: Double?

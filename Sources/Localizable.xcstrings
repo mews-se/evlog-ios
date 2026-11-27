@@ -2470,6 +2470,216 @@
           }
         }
       }
+    },
+    "Personal records" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal records"
+          }
+        }
+      }
+    },
+    "No records yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No records yet"
+          }
+        }
+      }
+    },
+    "Longest drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longest drive"
+          }
+        }
+      }
+    },
+    "Longest time behind the wheel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longest time behind the wheel"
+          }
+        }
+      }
+    },
+    "Most distance in one day" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most distance in one day"
+          }
+        }
+      }
+    },
+    "1 drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 drive"
+          }
+        }
+      }
+    },
+    "%lld drives" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld drives"
+          }
+        }
+      }
+    },
+    "Top speed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top speed"
+          }
+        }
+      }
+    },
+    "Highest power" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highest power"
+          }
+        }
+      }
+    },
+    "Strongest regen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strongest regen"
+          }
+        }
+      }
+    },
+    "Most efficient drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most efficient drive"
+          }
+        }
+      }
+    },
+    "Coldest drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coldest drive"
+          }
+        }
+      }
+    },
+    "Hottest drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hottest drive"
+          }
+        }
+      }
+    },
+    "The most efficient drive counts drives of at least 20 km, the coldest and the hottest those of at least 5 km." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The most efficient drive counts drives of at least 20 km, the coldest and the hottest those of at least 5 km."
+          }
+        }
+      }
+    },
+    "The most efficient drive counts drives of at least 12.4 miles, the coldest and the hottest those of at least 3.1 miles." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The most efficient drive counts drives of at least 12.4 miles, the coldest and the hottest those of at least 3.1 miles."
+          }
+        }
+      }
+    },
+    "Fastest charge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fastest charge"
+          }
+        }
+      }
+    },
+    "Most energy in one charge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most energy in one charge"
+          }
+        }
+      }
+    },
+    "Most expensive charge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most expensive charge"
+          }
+        }
+      }
+    },
+    "Cheapest charge per kWh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheapest charge per kWh"
+          }
+        }
+      }
+    },
+    "Lowest level at plug-in" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lowest level at plug-in"
+          }
+        }
+      }
+    },
+    "A charge is counted the way the timeline shows it, with top-ups on the same cable joined. The cheapest per kWh counts charges of at least 5 kWh that have a cost." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A charge is counted the way the timeline shows it, with top-ups on the same cable joined. The cheapest per kWh counts charges of at least 5 kWh that have a cost."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

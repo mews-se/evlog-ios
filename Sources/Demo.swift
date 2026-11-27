@@ -73,6 +73,8 @@ enum Demo {
     static let coldChargeStarts: Set<Int> = [2]
     // charge 6 is a top-up later the same evening, with the cable still in from 5
     static let stillPluggedCharges: Set<Int> = [6]
+    // the highest charger_power in each demo charge's own samples
+    static let chargePeakPower: [Int: Double] = [1: 11, 2: 153, 3: 11, 4: 11, 5: 11, 6: 11]
 
     static let batteryHealth = BatteryHealth(maxRange: 499, currentRange: 479,
                                              kwhPerKm: 0.156)

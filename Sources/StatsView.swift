@@ -107,6 +107,9 @@ struct StatsView: View {
                                     Label("Speed and consumption", systemImage: "gauge.with.dots.needle.67percent")
                                 }
                             }
+                            NavigationLink(value: StatsRoute.records) {
+                                Label("Personal records", systemImage: "trophy")
+                            }
                         }
                         Section {
                             Picker("Period", selection: $granularity) {
@@ -163,6 +166,9 @@ struct StatsView: View {
                     TempConsumptionView(drives: drives)
                 case .speed:
                     SpeedConsumptionView(drives: drives)
+                case .records:
+                    RecordsView(drives: drives, charges: charges, carID: carID,
+                                tessieCosts: tessieCosts, stillPlugged: stillPlugged)
                 case .destinations:
                     DestinationsView(drives: drives, heaterDrives: heaterDrives)
                 case let .destination(name):

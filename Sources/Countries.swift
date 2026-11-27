@@ -105,6 +105,23 @@ extension GrafanaClient {
         return formatter.string(from: date)
     }
 
+    // the charge list carries no power, so each process's peak comes from its samples
+    func chargePeakPower(carID: Int) async throws -> [Int: Double] {
+        if demo { return Demo.chargePeakPower }
+        let sql = """
+        select s.charging_process_id::text, max(s.charger_power)::text from charges s
+        join charging_processes c on c.id = s.charging_process_id
+        where c.car_id = \(carID) group by s.charging_process_id
+        """
+        let columns = try await textColumns(sql)
+        guard columns.count == 2 else { return [:] }
+        var peaks: [Int: Double] = [:]
+        for (id, kw) in zip(columns[0], columns[1]) {
+            if let id = id.flatMap(Int.init), let kw = kw.flatMap(Double.init) { peaks[id] = kw }
+        }
+        return peaks
+    }
+
     // the car's own energy counter only goes back to zero when the cable comes out, so a
     // process whose first sample already counts energy began with the cable still in from
     // the one before. a fresh plug-in reads 0 to 0.4 by its first sample
