@@ -171,7 +171,7 @@ xcodegen generate
 open EVLog.xcodeproj
 ```
 
-It builds with Xcode 27.1 and runs on iOS 18 or later, iPhone only.
+It builds with Xcode 27.2 and runs on iOS 18 or later, iPhone only.
 
 That is enough to build and run it in the simulator. To put it on your own iPhone, change
 `DEVELOPMENT_TEAM` in `project.yml` first. The identifier in the file is mine, and Xcode will not
