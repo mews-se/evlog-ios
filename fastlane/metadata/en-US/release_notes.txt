@@ -1,8 +1,10 @@
 What's new
 
-• Speed and consumption in Statistics: your consumption grouped by the average speed of each drive.
-• Personal records: the longest drive, the fastest charge, the coldest drive and eleven more, all time or by year, each one opening the drive or charge behind it.
-• Tyre pressure has a tile on the Overview and a page of its own, with each tyre over the months and a note when one of them falls behind the other three.
-• Sentry has moved from its own tile into the battery card's icon row.
+• The most efficient drive is now two records: one for drives of 10 to 50 km and one for 50 km or more.
+• Settings can test the Grafana address, the same way as the server and Tessie.
+
+Bug fixes
+
+• When Grafana won't let EVLog in, the app now says so and names the setting to change, instead of a vague error.
 
 Full story: https://evlog.martinstockzell.se/changelog/

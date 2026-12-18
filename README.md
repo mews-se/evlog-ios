@@ -71,9 +71,10 @@ weekday-by-hour heat map. Destinations: where the car goes most often and where 
 distance, each opening into the drives behind it, weekdays against weekends, and a heat map of when
 you drive. Temperature and consumption: consumption grouped by outside temperature, with the coldest
 fifth of the driving set against the warmest. Speed and consumption: the same grouped by the average
-speed of each drive, in bands of 10 km/h or mph. Personal records: fourteen records across driving
+speed of each drive, in bands of 10 km/h or mph. Personal records: fifteen records across driving
 and charging, from the longest drive and the fastest charge to the coldest and the hottest drive,
-for all time or any one year, each opening the drive, charge or day behind it. The speed bands and
+with the most efficient drive kept apart for drives of 10 to 50 km and of 50 km or more, for all
+time or any one year, each opening the drive, charge or day behind it. The speed bands and
 the records list follow two panels in [jheredianet's
 dashboards](https://github.com/jheredianet/Teslamate-CustomGrafanaDashboards) for TeslaMate.
 
@@ -146,8 +147,9 @@ keeps the API read-only, which is all EVLog needs: it never writes to your insta
 ## Opening Grafana to the app
 
 EVLog reads Grafana as an anonymous viewer, and TeslaMate ships its Grafana with anonymous access
-turned off. Until it is on, the visited-places map, battery health and countries stay greyed out
-and the tyre pressure page shows an error instead of its chart.
+turned off. Until it is on, battery health and countries stay greyed out, and the visited-places
+map and the tyre pressure page say that Grafana refused access. Test connection under Grafana in
+Settings tells you whether it lets the app in.
 Add a `grafana` entry under the same `services:` key in the override file:
 
 ```yaml
