@@ -215,6 +215,9 @@ struct VisitedView: View {
             return
         } catch let urlError as URLError where urlError.code == .cancelled {
             return
+        } catch APIError.grafanaRefused(let code) {
+            segments = []
+            self.error = APIError.grafanaRefused(code).localizedDescription
         } catch {
             segments = []
             self.error = String(localized: "Couldn't load tracks from Grafana (\(grafanaURL)).")

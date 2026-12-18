@@ -2810,6 +2810,16 @@
           }
         }
       }
+    },
+    "Grafana refused access (HTTP %lld). Turn on anonymous access with GF_AUTH_ANONYMOUS_ENABLED=true." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafana refused access (HTTP %lld). Turn on anonymous access with GF_AUTH_ANONYMOUS_ENABLED=true."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

@@ -6,6 +6,7 @@ enum APIError: LocalizedError {
     case badURL
     case unreachable
     case http(Int)
+    case grafanaRefused(Int)
 
     var errorDescription: String? {
         switch self {
@@ -14,6 +15,8 @@ enum APIError: LocalizedError {
         case .badURL: return String(localized: "Invalid server URL. Check the settings.")
         case .unreachable: return String(localized: "The server can't be reached from here. Connect to its network or your VPN, then try again.")
         case .http(let code): return String(localized: "The server returned an error (HTTP \(code)).")
+        case .grafanaRefused(let code):
+            return String(localized: "Grafana refused access (HTTP \(code)). Turn on anonymous access with GF_AUTH_ANONYMOUS_ENABLED=true.")
         }
     }
 }

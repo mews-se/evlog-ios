@@ -33,10 +33,15 @@ struct GrafanaClient {
             "queries": [["refId": "A", "datasource": ["uid": uid], "rawSql": sql, "format": "table"]],
         ])
         let (data, response) = try await Net.session.data(for: request)
-        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw APIError.http(http.statusCode)
-        }
+        try Self.checkStatus(response)
         return data
+    }
+
+    // TeslaMate ships Grafana with anonymous access off, and then every request gets a 401
+    private static func checkStatus(_ response: URLResponse) throws {
+        guard let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) else { return }
+        if http.statusCode == 401 || http.statusCode == 403 { throw APIError.grafanaRefused(http.statusCode) }
+        throw APIError.http(http.statusCode)
     }
 
     func positions(carID: Int, condition: String, sampleSeconds: Int) async throws -> [TrackPoint] {
@@ -79,7 +84,8 @@ struct GrafanaClient {
 
     private func datasourceUID() async throws -> String {
         let url = try endpoint("/api/datasources")
-        let (data, _) = try await Net.session.data(from: url)
+        let (data, response) = try await Net.session.data(from: url)
+        try Self.checkStatus(response)
         let sources = try JSONDecoder().decode([Datasource].self, from: data)
         guard let uid = sources.first(where: { $0.type.contains("postgres") })?.uid else {
             throw APIError.http(404)
