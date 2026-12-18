@@ -89,9 +89,16 @@ struct RecordsView: View {
             records.append(Record(title: String(localized: "Strongest regen"), value: Fmt.kw(-regen),
                                   detail: route(d), tint: .green, target: target(d)))
         }
-        if let d = done.filter({ $0.distance >= 20 && ($0.consumptionWhPerKm ?? 0) > 0 })
-            .min(by: { $0.consumptionWhPerKm! < $1.consumptionWhPerKm! }) {
+        func mostEfficient(_ km: Range<Double>) -> Drive? {
+            done.filter { km.contains($0.distance) && ($0.consumptionWhPerKm ?? 0) > 0 }
+                .min { $0.consumptionWhPerKm! < $1.consumptionWhPerKm! }
+        }
+        if let d = mostEfficient(10..<50) {
             records.append(Record(title: String(localized: "Most efficient drive"), value: Fmt.consumption(d.consumptionWhPerKm),
+                                  detail: route(d), target: target(d)))
+        }
+        if let d = mostEfficient(50..<Double.infinity) {
+            records.append(Record(title: String(localized: "Most efficient long drive"), value: Fmt.consumption(d.consumptionWhPerKm),
                                   detail: route(d), target: target(d)))
         }
         let weather = done.filter { $0.distance >= 5 && $0.outsideTempAvg != nil }
@@ -176,8 +183,8 @@ struct RecordsView: View {
                     Text("Driving")
                 } footer: {
                     Text(verbatim: Units.miles
-                        ? String(localized: "The most efficient drive counts drives of at least 12.4 miles, the coldest and the hottest those of at least 3.1 miles.")
-                        : String(localized: "The most efficient drive counts drives of at least 20 km, the coldest and the hottest those of at least 5 km."))
+                        ? String(localized: "The most efficient drive counts drives of 6.2 to 31.1 miles, the most efficient long drive those of 31.1 miles or more, the coldest and the hottest those of at least 3.1 miles.")
+                        : String(localized: "The most efficient drive counts drives of 10 to 50 km, the most efficient long drive those of 50 km or more, the coldest and the hottest those of at least 5 km."))
                 }
             }
             if !charging.isEmpty {

@@ -2591,22 +2591,22 @@
         }
       }
     },
-    "The most efficient drive counts drives of at least 20 km, the coldest and the hottest those of at least 5 km." : {
+    "The most efficient drive counts drives of 10 to 50 km, the most efficient long drive those of 50 km or more, the coldest and the hottest those of at least 5 km." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The most efficient drive counts drives of at least 20 km, the coldest and the hottest those of at least 5 km."
+            "value" : "The most efficient drive counts drives of 10 to 50 km, the most efficient long drive those of 50 km or more, the coldest and the hottest those of at least 5 km."
           }
         }
       }
     },
-    "The most efficient drive counts drives of at least 12.4 miles, the coldest and the hottest those of at least 3.1 miles." : {
+    "The most efficient drive counts drives of 6.2 to 31.1 miles, the most efficient long drive those of 31.1 miles or more, the coldest and the hottest those of at least 3.1 miles." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The most efficient drive counts drives of at least 12.4 miles, the coldest and the hottest those of at least 3.1 miles."
+            "value" : "The most efficient drive counts drives of 6.2 to 31.1 miles, the most efficient long drive those of 31.1 miles or more, the coldest and the hottest those of at least 3.1 miles."
           }
         }
       }
@@ -2797,6 +2797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Each line is a tyre's daily median pressure, averaged over seven days with readings. Pressure follows the outside temperature, so the four rise and fall together and their lines lie close. The note above warns when one tyre's daily median sits 3 psi below the other three on three of the last seven such days."
+          }
+        }
+      }
+    },
+    "Most efficient long drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most efficient long drive"
           }
         }
       }
