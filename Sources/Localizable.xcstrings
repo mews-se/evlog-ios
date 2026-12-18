@@ -1791,12 +1791,12 @@
         }
       }
     },
-    "Used for the visited places map." : {
+    "Fills in what the TeslaMate API lacks: the model name, battery health, countries, the visited places map, tyre pressure history, peak charging power and parts of Statistics and the timeline. Grafana has to allow anonymous access (GF_AUTH_ANONYMOUS_ENABLED=true)." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Used for the visited places map."
+            "value" : "Fills in what the TeslaMate API lacks: the model name, battery health, countries, the visited places map, tyre pressure history, peak charging power and parts of Statistics and the timeline. Grafana has to allow anonymous access (GF_AUTH_ANONYMOUS_ENABLED=true)."
           }
         }
       }
@@ -2817,6 +2817,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grafana refused access (HTTP %lld). Turn on anonymous access with GF_AUTH_ANONYMOUS_ENABLED=true."
+          }
+        }
+      }
+    },
+    "✓ Connected – Grafana can read the TeslaMate database" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Connected – Grafana can read the TeslaMate database"
           }
         }
       }

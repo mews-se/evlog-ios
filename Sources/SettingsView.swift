@@ -16,6 +16,7 @@ struct SettingsView: View {
 
     @State private var cars: [Car] = []
     @State private var testResult: String?
+    @State private var grafanaResult: String?
     @State private var tessieResult: String?
     @State private var replacingToken = false
 
@@ -66,10 +67,22 @@ struct SettingsView: View {
                         .focused($editing)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
+                        .onChange(of: grafanaURL) { grafanaResult = nil }
+                    if !grafanaURL.isEmpty {
+                        Button("Test connection") {
+                            ServerCheck.shared.forget()
+                            Task { await testGrafana() }
+                        }
+                    }
+                    if let grafanaResult {
+                        Text(verbatim: grafanaResult)
+                            .font(.footnote)
+                            .foregroundStyle(grafanaResult.hasPrefix("✓") ? .green : .red)
+                    }
                 } header: {
                     Text(verbatim: "Grafana")
                 } footer: {
-                    Text("Used for the visited places map.")
+                    Text("Fills in what the TeslaMate API lacks: the model name, battery health, countries, the visited places map, tyre pressure history, peak charging power and parts of Statistics and the timeline. Grafana has to allow anonymous access (GF_AUTH_ANONYMOUS_ENABLED=true).")
                 }
 
                 Section {
@@ -189,6 +202,15 @@ struct SettingsView: View {
             commitServer()
         } catch {
             testResult = "✗ \(error.localizedDescription)"
+        }
+    }
+
+    private func testGrafana() async {
+        do {
+            try await GrafanaClient(baseURL: grafanaURL, demo: false).test()
+            grafanaResult = String(localized: "✓ Connected – Grafana can read the TeslaMate database")
+        } catch {
+            grafanaResult = "✗ \(error.localizedDescription)"
         }
     }
 

@@ -44,6 +44,11 @@ struct GrafanaClient {
         throw APIError.http(http.statusCode)
     }
 
+    // takes the same path as every query, so a pass means the views will get their data
+    func test() async throws {
+        _ = try await scalarText("select count(*)::text from cars")
+    }
+
     func positions(carID: Int, condition: String, sampleSeconds: Int) async throws -> [TrackPoint] {
         // every demo period holds the same three weeks, so the condition carries nothing
         if demo { return Demo.trackPoints() }
