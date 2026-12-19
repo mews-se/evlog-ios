@@ -195,13 +195,7 @@ struct StatsView: View {
         // an error in one fetch should not silently zero the other's columns
         async let d = api.drives(carID: carID)
         async let c = api.charges(carID: carID)
-        async let h = GrafanaClient(baseURL: grafanaURL).heaterDrives(carID: carID)
-        async let hc = GrafanaClient(baseURL: grafanaURL).heaterCharges(carID: carID)
-        async let p = GrafanaClient(baseURL: grafanaURL).stillPluggedCharges(carID: carID)
         var failure: String?
-        heaterDrives = (try? await h) ?? []
-        heaterCharges = (try? await hc) ?? []
-        stillPlugged = (try? await p) ?? []
         do { drives = try await d } catch { failure = error.localizedDescription }
         do { charges = try await c } catch { failure = failure ?? error.localizedDescription }
         if drives.isEmpty && charges.isEmpty {
@@ -212,6 +206,14 @@ struct StatsView: View {
             partialFailure = failure != nil
         }
         loadedKey = loadKey
+        // the Grafana queries wait for the pages: they read the same database, and on a
+        // slow host the heater scan held the drive pages past their timeout
+        async let h = GrafanaClient(baseURL: grafanaURL).heaterDrives(carID: carID)
+        async let hc = GrafanaClient(baseURL: grafanaURL).heaterCharges(carID: carID)
+        async let p = GrafanaClient(baseURL: grafanaURL).stillPluggedCharges(carID: carID)
+        heaterDrives = (try? await h) ?? []
+        heaterCharges = (try? await hc) ?? []
+        stillPlugged = (try? await p) ?? []
         tessieCosts = await TessieCosts.load(api: api, carID: carID, token: tessieToken, for: charges)
     }
 }

@@ -231,11 +231,6 @@ struct TimelineView: View {
     private func load() async {
         let since = period.start()
         loadsInFlight += 1
-        // the heater queries run in parallel - otherwise the symbols turn up long after the list
-        async let heaters = GrafanaClient(baseURL: grafanaURL).heaterDrives(carID: carID)
-        async let heatedCharges = GrafanaClient(baseURL: grafanaURL).heaterCharges(carID: carID)
-        async let colds = GrafanaClient(baseURL: grafanaURL).coldChargeStarts(carID: carID)
-        async let plugged = GrafanaClient(baseURL: grafanaURL).stillPluggedCharges(carID: carID)
         do {
             async let loadedDrives = api.drives(carID: carID, since: since)
             async let loadedCharges = api.charges(carID: carID, since: since)
@@ -258,6 +253,13 @@ struct TimelineView: View {
         }
         loadsInFlight -= 1
         loadedKey = loadKey
+        // the Grafana queries wait for the pages: they read the same database, and on a
+        // slow host the heater scan held the drive pages past their timeout. among
+        // themselves they still run in parallel
+        async let heaters = GrafanaClient(baseURL: grafanaURL).heaterDrives(carID: carID)
+        async let heatedCharges = GrafanaClient(baseURL: grafanaURL).heaterCharges(carID: carID)
+        async let colds = GrafanaClient(baseURL: grafanaURL).coldChargeStarts(carID: carID)
+        async let plugged = GrafanaClient(baseURL: grafanaURL).stillPluggedCharges(carID: carID)
         heaterDrives = (try? await heaters) ?? []
         heaterCharges = (try? await heatedCharges) ?? []
         // park figures and joined charges are baked in at build time, so a late answer
