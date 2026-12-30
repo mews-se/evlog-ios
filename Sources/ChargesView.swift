@@ -131,9 +131,11 @@ struct ChargeDetailView: View {
 
     @AppStorage(Pref.teslamate.key) private var teslamateURL = Pref.teslamate.value
     @AppStorage(Pref.grafana.key) private var grafanaURL = Pref.grafana.value
+    @AppStorage(Pref.tessieToken.key) private var tessieToken = Pref.tessieToken.value
 
     @State private var group: ChargeGroup?
     @State private var climateMinutes: Double?
+    @State private var packTemps: [PackTempCurve.Sample] = []
     @State private var error: String?
     // precomputed on load, see ChargeCurve.build
     @State private var curve: [ChargeCurve.Sample] = []
@@ -219,6 +221,11 @@ struct ChargeDetailView: View {
                         ChargeCurve(samples: curve, powerColor: typeColor, selection: $scrubDate,
                                     reading: scrubSample)
                     }
+
+                    if packTemps.count > 2, let first = curve.first?.date, let last = curve.last?.date {
+                        PackTempCurve(samples: packTemps, span: first...last, selection: $scrubDate,
+                                      marked: scrubSample?.date)
+                    }
                 }
                 .padding(.horizontal)
             } else if let error {
@@ -251,11 +258,19 @@ struct ChargeDetailView: View {
         } catch {
             self.error = error.localizedDescription
         }
-        // the cabin draw is only visible through Grafana - additive, never blocking
+        // the cabin draw is only visible through Grafana and the battery's temperature
+        // through Tessie - additive, never blocking
+        async let temps = loadPackTemps()
         if let group, let end = group.endDate {
             climateMinutes = try? await GrafanaClient(baseURL: grafanaURL)
                 .climateMinutes(carID: carID, from: group.startDate, to: end)
         }
+        packTemps = await temps
+    }
+
+    private func loadPackTemps() async -> [PackTempCurve.Sample] {
+        guard let first = curve.first?.date, let last = curve.last?.date, first < last else { return [] }
+        return await TessiePackTemps.during(first...last, api: api, carID: carID, token: tessieToken)
     }
 }
 

@@ -102,6 +102,15 @@ enum Fmt {
         (Units.temperature(celsius).rounded() + 0).formatted(.number.precision(.fractionLength(0)))
     }
 
+    // "21°" when the modules agree, "18–21°" when they do not. below zero the dash
+    // needs air around it to not read as another minus
+    static func tempSpan(_ pack: PackTemp) -> String {
+        let top = temp(pack.high)
+        guard temp(pack.low) != top else { return top }
+        let low = degrees(pack.low)
+        return low + (low.hasPrefix("-") ? " – " : "–") + top
+    }
+
     // TPMS reports in steps of 0.1 bar, which is about 1.5 psi
     static func pressure(_ bar: Double?) -> String {
         guard let bar else { return "–" }

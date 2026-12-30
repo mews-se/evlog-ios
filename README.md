@@ -36,7 +36,8 @@ capacity plotted against mileage and how long the pack has sat at each charge le
 visited (each opening into the drives and charges there), software version (opening every version
 installed so far, the median time between updates and each version's release notes on
 notateslaapp.com) and time since last contact. The car's name opens a spec sheet: model, VIN,
-efficiency, and with a Tessie key the car's own configuration. From here you reach a map of every
+efficiency, and with a Tessie key the car's own configuration. The same key puts the battery's
+temperature on the battery card. From here you reach a map of every
 place the car has been over any period you choose, on a plain map or satellite imagery, and a range
 map showing how far the current charge takes you and which Superchargers lie within reach, using a
 detour factor derived from your own trips rather than a guess.
@@ -60,7 +61,8 @@ while the car charged. A card names what set the pace of the charge: the current
 against what the car drew, a cold battery, the heater, or on DC a start above half full and the
 stops along the way. A car left plugged in across several charging processes is shown as one charge,
 also when it tops up a few times along the way; with Grafana reachable the app goes by the car's own
-energy counter to tell. Costs TeslaMate does not have can be filled in from Tessie if you use it.
+energy counter to tell. Costs TeslaMate does not have can be filled in from Tessie if you use it,
+and so can the battery's temperature, drawn under the charging curve and read with the same finger.
 
 **Statistics**: week, month, year or any span of days you pick, each period with its distance, the
 energy the drives used, efficiency and what was charged, drilling down from period to day to
@@ -104,7 +106,7 @@ at a time, so most of what is happening is in the branches rather than in the re
 - Optionally TeslaMate's own web address, so a charge's cost links to the page in TeslaMate where
   you edit it
 - Optionally a [Tessie](https://tessie.com) API key, to fill in charging costs that TeslaMate never
-  records and the car's own configuration on the spec sheet
+  records, the car's own configuration on the spec sheet and the battery's temperature
 
 All addresses are configured under Settings in the app. Until a server address is in place the app
 runs in demo mode, so there is something to look at before there is anything to connect to.

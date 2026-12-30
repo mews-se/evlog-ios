@@ -127,7 +127,7 @@ struct AboutView: View {
                         url: "https://www.notateslaapp.com")
                 if !tessieToken.isEmpty {
                     LinkRow(icon: "creditcard", title: "Tessie",
-                            detail: String(localized: "Charging costs TeslaMate lacks"),
+                            detail: String(localized: "Charging costs and battery temperature"),
                             url: "https://tessie.com")
                 }
             } header: {

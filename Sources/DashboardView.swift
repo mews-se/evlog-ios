@@ -22,6 +22,7 @@ struct DashboardView: View {
     @State private var countries: [CountryStat] = []
     @State private var detour: Double?
     @State private var batteryHeater = false
+    @State private var packTemp: PackTemp?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -33,7 +34,8 @@ struct DashboardView: View {
                             lon: status.carGeodata?.longitude,
                             km: status.batteryDetails?.ratedBatteryRange
                         )) {
-                            BatteryCard(status: status, marketingName: marketingName, batteryHeater: batteryHeater)
+                            BatteryCard(status: status, marketingName: marketingName, batteryHeater: batteryHeater,
+                                        packTemp: packTemp)
                         }
                         .buttonStyle(.plain)
                         StatusGrid(status: status, health: batteryHealth, countries: countries)
@@ -146,6 +148,7 @@ struct DashboardView: View {
         async let factor = grafana.detourFactor(carID: carID)
         // read every time: this one changes by the hour, the rest by the year
         async let heater = grafana.batteryHeaterNow(carID: carID)
+        async let pack = TessiePackTemps.now(api: api, carID: carID, token: tessieToken)
         if marketingName == nil { marketingName = try? await name }
         if batteryHealth == nil { batteryHealth = try? await health }
         if capacity.isEmpty { capacity = (try? await curve) ?? [] }
@@ -153,6 +156,7 @@ struct DashboardView: View {
         if countries.isEmpty { countries = (try? await lands) ?? [] }
         if detour == nil { detour = try? await factor }
         batteryHeater = (try? await heater) ?? false
+        packTemp = await pack
     }
 }
 
@@ -160,6 +164,7 @@ struct BatteryCard: View {
     let status: CarStatus
     var marketingName: String?
     var batteryHeater = false
+    var packTemp: PackTemp?
 
     private var level: Int? { status.batteryDetails?.usableBatteryLevel ?? status.batteryDetails?.batteryLevel }
 
@@ -311,11 +316,16 @@ struct BatteryCard: View {
             .frame(width: 132, height: 132)
             .padding(.top, 2)
 
-            if let projected = status.batteryDetails?.projectedRatedRange {
-                Text("≈ \(Fmt.distance(projected, decimals: 0)) at \(Fmt.pct(100, decimals: 0))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            VStack(spacing: 4) {
+                if let projected = status.batteryDetails?.projectedRatedRange {
+                    Text("≈ \(Fmt.distance(projected, decimals: 0)) at \(Fmt.pct(100, decimals: 0))")
+                }
+                if let packTemp {
+                    Text("Battery at \(Fmt.tempSpan(packTemp))")
+                }
             }
+            .font(.caption)
+            .foregroundStyle(.secondary)
 
             let glyphs = self.glyphs
             if showsCable || !glyphs.isEmpty {

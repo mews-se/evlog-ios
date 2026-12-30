@@ -132,6 +132,19 @@ enum Demo {
         return minutes < 60 ? (minutes * 0.8).rounded() : nil
     }
 
+    // a fast charge warms a cool battery by thirty degrees, a night at home by a few
+    static func packTemps(from start: Date, during span: ClosedRange<Date>) -> [PackTemp] {
+        let length = span.upperBound.timeIntervalSince(span.lowerBound)
+        let fast = length < 1500
+        return stride(from: start.timeIntervalSince(span.lowerBound), through: length,
+                      by: max(30, length / 300)).map { second in
+            let warmed = 1 - exp(-max(0, second) / (fast ? 600 : 7200))
+            let low = fast ? 14 + 32 * warmed : 21 + 4 * warmed
+            return PackTemp(date: span.lowerBound.addingTimeInterval(second), low: low,
+                            high: low + (fast ? 1 + 3 * warmed : 0.5))
+        }
+    }
+
     private struct DemoPoint: Decodable {
         let date: Date
         let lat: Double

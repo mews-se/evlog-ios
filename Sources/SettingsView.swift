@@ -142,7 +142,7 @@ struct SettingsView: View {
                 } header: {
                     Text(verbatim: "Tessie")
                 } footer: {
-                    Text("Optional. Fills in charging costs that TeslaMate lacks, for example Superchargers. The key is stored on this device only.")
+                    Text("Optional. Fills in charging costs that TeslaMate lacks, for example Superchargers, and the battery temperature. The key is stored on this device only.")
                 }
 
                 Section {

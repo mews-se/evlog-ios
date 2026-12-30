@@ -671,12 +671,12 @@
         }
       }
     },
-    "Charging costs TeslaMate lacks" : {
+    "Charging costs and battery temperature" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Charging costs TeslaMate lacks"
+            "value" : "Charging costs and battery temperature"
           }
         }
       }
@@ -1331,12 +1331,12 @@
         }
       }
     },
-    "Optional. Fills in charging costs that TeslaMate lacks, for example Superchargers. The key is stored on this device only." : {
+    "Optional. Fills in charging costs that TeslaMate lacks, for example Superchargers, and the battery temperature. The key is stored on this device only." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Fills in charging costs that TeslaMate lacks, for example Superchargers. The key is stored on this device only."
+            "value" : "Optional. Fills in charging costs that TeslaMate lacks, for example Superchargers, and the battery temperature. The key is stored on this device only."
           }
         }
       }
@@ -2827,6 +2827,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "✓ Connected – Grafana can read the TeslaMate database"
+          }
+        }
+      }
+    },
+    "Battery at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battery at %@"
+          }
+        }
+      }
+    },
+    "Battery temperature" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battery temperature"
+          }
+        }
+      }
+    },
+    "From the coldest to the warmest module, via Tessie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the coldest to the warmest module, via Tessie."
           }
         }
       }
