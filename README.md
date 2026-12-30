@@ -16,6 +16,9 @@ EVLog has a sibling, [WallConnectorLog](https://github.com/mews-se/wallconnector
 developer's companion to the Tesla Wall Connector. One app for the car, one for the charger, built
 the same way: your own server, no accounts, no cloud.
 
+For a bigger screen there is [EVLog for the web](https://github.com/mews-se/evlog-web), a page you
+run on your own server that shows the same TeslaMate data with the look of the app.
+
 [Download it on the App Store](https://apps.apple.com/app/evlog/id6802532911): free, iOS 18 or
 later. Every version that reaches the App Store gets a
 [tag and a release](https://github.com/mews-se/evlog-ios/releases) here. `main` holds the build
