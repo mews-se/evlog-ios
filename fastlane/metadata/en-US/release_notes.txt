@@ -1,10 +1,10 @@
 What's new
 
-• The most efficient drive is now two records: one for drives of 10 to 50 km and one for 50 km or more.
-• Settings can test the Grafana address, the same way as the server and Tessie.
+• With a Tessie key, the overview shows the battery's temperature and the charge page draws it as a curve.
 
 Bug fixes
 
-• When Grafana won't let EVLog in, the app now says so and names the setting to change, instead of a vague error.
+• Statistics, the timeline and the country pages no longer fail to load on a slow server when Grafana is filled in.
+• A temperature just below zero no longer shows as -0°.
 
 Full story: https://evlog.martinstockzell.se/changelog/
