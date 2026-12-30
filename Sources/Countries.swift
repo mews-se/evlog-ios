@@ -54,12 +54,14 @@ extension GrafanaClient {
         return try await scalarText(sql).flatMap(Double.init)
     }
 
-    // the drive list carries no climate data, so the heater drives are fetched in one go
-    func heaterDrives(carID: Int) async throws -> Set<Int> {
+    // the drive list carries no climate data, so the heater drives are fetched in one go.
+    // without a date that reads every position there is, with one the date index does the work
+    func heaterDrives(carID: Int, since: Date? = nil) async throws -> Set<Int> {
         if demo { return Demo.heaterDrives }
+        let bound = since.map { "and date >= '\(Self.sqlDate($0))'" } ?? ""
         let sql = """
         select distinct drive_id::text from positions
-        where car_id = \(carID) and battery_heater and drive_id is not null
+        where car_id = \(carID) and battery_heater and drive_id is not null \(bound)
         """
         let columns = try await textColumns(sql)
         guard let ids = columns.first else { return [] }

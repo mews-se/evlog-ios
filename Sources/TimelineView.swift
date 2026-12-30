@@ -256,7 +256,7 @@ struct TimelineView: View {
         // the Grafana queries wait for the pages: they read the same database, and on a
         // slow host the heater scan held the drive pages past their timeout. among
         // themselves they still run in parallel
-        async let heaters = GrafanaClient(baseURL: grafanaURL).heaterDrives(carID: carID)
+        async let heaters = GrafanaClient(baseURL: grafanaURL).heaterDrives(carID: carID, since: since)
         async let heatedCharges = GrafanaClient(baseURL: grafanaURL).heaterCharges(carID: carID)
         async let colds = GrafanaClient(baseURL: grafanaURL).coldChargeStarts(carID: carID)
         async let plugged = GrafanaClient(baseURL: grafanaURL).stillPluggedCharges(carID: carID)
