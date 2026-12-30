@@ -94,7 +94,12 @@ enum Fmt {
 
     static func temp(_ value: Double?) -> String {
         guard let value else { return "–" }
-        return Units.temperature(value).formatted(.number.precision(.fractionLength(0))) + "°"
+        return degrees(value) + "°"
+    }
+
+    // adding zero turns the -0 that -0.4 rounds to into a plain 0
+    private static func degrees(_ celsius: Double) -> String {
+        (Units.temperature(celsius).rounded() + 0).formatted(.number.precision(.fractionLength(0)))
     }
 
     // TPMS reports in steps of 0.1 bar, which is about 1.5 psi
