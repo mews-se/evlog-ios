@@ -81,8 +81,6 @@ struct CountryTimelineView: View {
 
     private func load() async {
         let grafana = GrafanaClient(baseURL: grafanaURL)
-        async let heaters = grafana.heaterDrives(carID: carID)
-        async let heatedCharges = grafana.heaterCharges(carID: carID)
         // the country ids come from Grafana too, so waiting for this one costs nothing extra
         async let plugged = grafana.stillPluggedCharges(carID: carID)
         do {
@@ -106,13 +104,16 @@ struct CountryTimelineView: View {
             targetIndex = at
             error = nil
             loaded = true
+            // the heater scan reads the same database as the pages, so it waits for them
+            async let heaters = grafana.heaterDrives(carID: carID)
+            async let heatedCharges = grafana.heaterCharges(carID: carID)
+            heaterDrives = (try? await heaters) ?? []
+            heaterCharges = (try? await heatedCharges) ?? []
             tessieCosts = await TessieCosts.load(api: api, carID: carID, token: tessieToken,
                                                  for: groups.flatMap(\.parts))
         } catch {
             if days.isEmpty { self.error = error.localizedDescription }
             loaded = true
         }
-        heaterDrives = (try? await heaters) ?? []
-        heaterCharges = (try? await heatedCharges) ?? []
     }
 }
